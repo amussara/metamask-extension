@@ -153,9 +153,13 @@ export default function useSubmitBridgeTransaction() {
       captureException(e);
       if (hardwareWalletUsed && isHardwareWalletUserRejection(e)) {
         dispatch(setWasTxDeclined(true));
-        navigate(`${CROSS_CHAIN_SWAP_ROUTE}${PREPARE_SWAP_ROUTE}`);
+        navigate(`${CROSS_CHAIN_SWAP_ROUTE}${PREPARE_SWAP_ROUTE}`, {
+          replace: true,
+        });
       } else {
-        navigate(`${DEFAULT_ROUTE}?tab=activity`);
+        navigate(`${DEFAULT_ROUTE}?tab=activity`, {
+          replace: true,
+        });
       }
       return;
     }
